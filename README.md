@@ -6,6 +6,10 @@ Lern-App Politik 8. Klasse zum Kompetenztest „Politik in der Gemeinde“, als 
 
 **App:** https://reinkesven.github.io/politik/
 
+## Fokus (für den Test ausdrücklich genannt)
+
+Aufbau einer Gemeinde, Wahlen in der Gemeinde, Aufgaben einer Gemeinde, dazu ein Fokus-Test.
+
 ## Themen (nach Kompetenztest, Aufgaben 1–8)
 
 1. Aufgaben der Gemeinde: Pflicht, freiwillig, Auftrag, Alltagsbeispiele (Aufgabe 1)

@@ -29,6 +29,11 @@ sup { font-size: .7em; }
 .topic { display: flex; gap: 14px; align-items: center; background: var(--card); border-radius: var(--r); padding: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
 .topic .num { flex: 0 0 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 800; }
 .topic.done .num { background: var(--accent); }
+.focusbox { background: #fff4d6; border: 2px solid #f0b429; border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.focusbox h2, h2.sub { margin: 0; font-size: 19px; color: var(--navy); }
+h2.sub { margin-top: 8px; }
+.topic.focus .num { background: #c98a00; }
+.topic.focus.done .num { background: var(--accent); }
 .topic .txt { display: flex; flex-direction: column; flex: 1; }
 .topic small { color: var(--muted); }
 .topic .exn { font-size: 13px; font-weight: 700; color: var(--muted); }

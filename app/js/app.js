@@ -4,7 +4,7 @@ import { KEY, migrate, freshState, recordExercise, topicProgress } from './model
 import { mountExercise, esc } from './exercises.js';
 import { figSvg } from './figures.js';
 
-export const APP_VERSION = '1.1.1';   // muss VERSION in sw.js entsprechen (Test prüft das)
+export const APP_VERSION = '1.2.0';   // muss VERSION in sw.js entsprechen (Test prüft das)
 const $ = s => document.querySelector(s);
 
 let S = load();
@@ -25,16 +25,20 @@ function route() {
 function homeView() {
   const total = TOPICS.reduce((n, t) => n + t.exercises.length, 0);
   const done = TOPICS.reduce((n, t) => n + topicProgress(S, t).done, 0);
-  const items = TOPICS.map((t, i) => {
+  const list = topics => topics.map((t, i) => {
     const p = topicProgress(S, t);
     const fin = p.done === p.total;
-    return `<li><a class="topic${fin ? ' done' : ''}" href="#/t/${t.id}">
-      <span class="num">${fin ? '✓' : t.id === 'ka' ? '★' : i + 1}</span>
+    const star = t.id === 'ka' || t.id === 'f-test';
+    return `<li><a class="topic${fin ? ' done' : ''}${t.focus ? ' focus' : ''}" href="#/t/${t.id}">
+      <span class="num">${fin ? '✓' : star ? '★' : i + 1}</span>
       <span class="txt"><b>${esc(t.title)}</b><small>${esc(t.short)}</small></span>
       <span class="exn">${p.done}/${p.total}</span></a></li>`;
   }).join('');
   return `<div class="hero"><h1>Rathaus</h1><p>Politik 8 · Politik in der Gemeinde</p><p class="small">${done} von ${total} Übungen gemacht</p></div>
-    <ol class="topics">${items}</ol>
+    <section class="focusbox"><h2>Fokus: Das muss sitzen</h2><p class="small">Diese drei Themen wurden für den Test ausdrücklich genannt. Fang hier an.</p>
+    <ol class="topics">${list(TOPICS.filter(t => t.focus))}</ol></section>
+    <h2 class="sub">Alle Themen zum Vertiefen</h2>
+    <ol class="topics">${list(TOPICS.filter(t => !t.focus))}</ol>
     <p class="small center">Dein Fortschritt bleibt nur auf diesem Gerät. <button class="link" data-act="reset">Zurücksetzen</button> · Version ${APP_VERSION}</p>`;
 }
 
@@ -60,7 +64,7 @@ function topicView(t) {
     const r = S.ex[e.id];
     return `<li><a class="exbtn${r ? ' done' : ''}" href="#/e/${e.id}"><span>${esc(e.title)}</span><span class="score">${r ? Math.round(r.best * 100) + ' %' : ''}</span></a></li>`;
   }).join('');
-  return `<a class="back" href="#/">‹ Alle Themen</a>
+  return `<a class="back" href="#/">‹ Startseite</a>
     <div class="hero"><h1>${esc(t.title)}</h1><p>${esc(t.short)}</p></div>
     <section class="card tldr"><h3>Das Wichtigste</h3><ul>${t.tldr.map(x => `<li>${x}</li>`).join('')}</ul>
       <p><a class="jump" href="#uebungen" data-jump>Direkt zu den Übungen ↓</a></p></section>

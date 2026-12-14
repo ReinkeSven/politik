@@ -119,7 +119,7 @@ test('Lernstand', () => {
   S = recordExercise(S, 'aufg-sort', 6, 10);
   assert.equal(S.ex['aufg-sort'].best, 0.8);
   assert.equal(S.ex['aufg-sort'].runs, 2);
-  assert.equal(topicProgress(S, TOPICS[0]).done, 1);
+  assert.equal(topicProgress(S, TOPICS.find(t => t.id === 'aufg')).done, 1);
 });
 
 test('Multiple Choice: Länge der Antwort verrät die Lösung nicht', () => {
