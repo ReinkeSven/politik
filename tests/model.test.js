@@ -43,7 +43,35 @@ test('Generatoren: Stufen und Lösungen wählbar', () => {
   }
 });
 
-test('Buchbeispiele Bürgerentscheid', () => {
+test('Wahlrecht: Regeln für Wählen, Rat, Bürgermeister', () => {
+  const rand = seeded(3);
+  const seen = new Set();
+  for (let k = 0; k < 500; k++) {
+    const it = GEN.voter(rand, 0, DATA);
+    const age = Number(it.q.match(/ist (\d+) Jahre/)[1]);
+    const eu = DATA.nations.find(([n]) => it.q.includes(`die ${n}e Staats`))[1];
+    const ok = it.a === 0;
+    if (it.q.includes('den Rat wählen')) assert.equal(ok, eu && age >= 16, it.q);
+    else if (it.q.includes('in den Rat gewählt')) assert.equal(ok, eu && age >= 18, it.q);
+    else assert.equal(ok, eu && age >= 23 && age < 67, it.q);
+    seen.add(it.a);
+  }
+  assert.equal(seen.size, 2);
+});
+
+test('Aufgabenverteilung und Wahlgrundsätze', () => {
+  const rand = seeded(4);
+  for (let k = 0; k < 100; k++) {
+    const w = GEN.who(rand, k % 3, DATA);
+    assert.equal(w.rows.length, [3, 4, 5][k % 3]);
+    for (const r of w.rows) assert.ok(DATA.WHO.includes(r.a));
+    const p = GEN.principle(rand, k % 3, DATA);
+    assert.equal(new Set(p.opts).size, p.rows.length);
+  }
+});
+
+test('Buchbeispiele Bürgerentscheid'
+, () => {
   const m = Object.fromEntries(DATA.matters.map(x => [x.name, x.a]));
   assert.equal(m['Bau eines neuen Rathauses'], 0);
   assert.equal(m['Verkehrsberuhigung einer innerörtlichen Straße'], 0);

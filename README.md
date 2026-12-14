@@ -8,10 +8,10 @@ Lern-App Politik 8. Klasse zum Kompetenztest „Politik in der Gemeinde“, als 
 
 ## Themen (nach Kompetenztest, Aufgaben 1–8)
 
-1. Aufgaben der Gemeinde: Pflicht, freiwillig, Auftrag (Aufgabe 1)
+1. Aufgaben der Gemeinde: Pflicht, freiwillig, Auftrag, Alltagsbeispiele (Aufgabe 1)
 2. Das Geld der Gemeinde: Steuern, Gebühren, Zuweisungen (Aufgaben 2–4)
-3. Wer entscheidet in der Gemeinde? Organe und Schaubild (Aufgaben 5 und 8)
-4. Die Kommunalwahl: drei Stimmen, kumulieren, panaschieren (Aufgabe 6)
+3. Wer entscheidet in der Gemeinde? Organe, Aufgabenverteilung, Schaubild (Aufgaben 5 und 8)
+4. Die Kommunalwahl: Wahlrecht, Wahlgrundsätze, drei Stimmen, Sitzverteilung (Aufgabe 6)
 5. Bürgerbegehren und Bürgerentscheid (Aufgabe 7)
 6. Kompetenztest gemischt
 

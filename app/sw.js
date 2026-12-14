@@ -1,5 +1,5 @@
 // Service Worker: hält die App offline verfügbar. Bei jeder Änderung an App-Dateien VERSION erhöhen.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = `rathaus-${VERSION}`;
 const CORE = ['./', './index.html', './css/styles.css', './js/app.js', './js/model.js', './js/content.js', './js/exercises.js', './js/figures.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];

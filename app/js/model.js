@@ -129,6 +129,35 @@ export const GEN = {
     const m = pick(rand, data.matters);
     return { kind: 'choice', fixed: true, q: `Ist ein Bürgerentscheid zulässig?<br><b>${m.name}</b>`, opts: data.ENTSCHEID, a: m.a, why: m.why };
   },
+  /** Aufgabenverteilung zwischen den Organen: wer macht was? */
+  who(rand, lvl, data) {
+    const xs = shuffle(data.jobs, rand).slice(0, [3, 4, 5][lvl]);
+    return { kind: 'selects', fixed: true, q: 'Wer ist dafür zuständig?',
+      hint: lvl === 0 ? 'Der Rat entscheidet das Wichtige, Ausschüsse beraten, Bürgermeister/in und Verwaltung setzen um.' : '',
+      rows: xs.map(x => ({ label: x.name, a: data.WHO[x.a] })), opts: data.WHO };
+  },
+
+  /** Aktives und passives Wahlrecht bei der Kommunalwahl */
+  voter(rand, _lvl, data) {
+    const name = pick(rand, data.names);
+    const age = pick(rand, data.ages);
+    const [nat, eu] = pick(rand, data.nations);
+    const qs = [
+      ['den Rat wählen', eu && age >= 16, 'Wählen (aktives Wahlrecht): ab 16, Deutsche und EU-Bürger.'],
+      ['in den Rat gewählt werden', eu && age >= 18, 'In den Rat gewählt werden (passives Wahlrecht): ab 18, Deutsche und EU-Bürger.'],
+      ['Bürgermeister/in werden', eu && age >= 23 && age < 67, 'Bürgermeister/in werden: 23 bis 66 Jahre, Deutsche und EU-Bürger.'],
+    ];
+    const [what, ok, rule] = pick(rand, qs);
+    const reason = !eu ? `Die ${nat}e Staatsangehörigkeit ist keine EU-Staatsangehörigkeit.` : ok ? 'Alter und Staatsangehörigkeit passen.' : 'Das Alter passt nicht.';
+    return { kind: 'choice', fixed: true, q: `${name} ist ${age} Jahre alt, hat die ${nat}e Staatsangehörigkeit und wohnt seit Jahren in der Gemeinde.<br>Darf ${name} <b>${what}</b>?`,
+      opts: ['ja', 'nein'], a: ok ? 0 : 1, why: `${rule} ${reason}` };
+  },
+
+  /** Wahlgrundsätze ihrer Bedeutung zuordnen */
+  principle(rand, lvl, data) {
+    const xs = shuffle(data.principles, rand).slice(0, [3, 4, 5][lvl]);
+    return { kind: 'selects', q: 'Ordne jedem Wahlgrundsatz seine Bedeutung zu.', rows: xs.map(x => ({ label: x.name, a: x.fn })), opts: xs.map(x => x.fn) };
+  },
 };
 
 /**

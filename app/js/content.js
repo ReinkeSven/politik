@@ -16,10 +16,11 @@ export const TASK_TYPES = ['Pflichtaufgabe', 'freiwillige Aufgabe', 'Auftragsang
 export const INCOME_TYPES = ['Steuer', 'Gebühr', 'zweckgebundene Zuweisung', 'allgemeine Zuweisung', 'Kredit'];
 export const POWER = ['entscheidet verbindlich', 'empfiehlt / bereitet nur vor'];
 export const BALLOT = ['gültig: kumuliert', 'gültig: panaschiert', 'gültig: kumuliert und panaschiert', 'gültig: nur eine Stimme vergeben', 'ungültig: zu viele Stimmen'];
+export const WHO = ['Rat', 'Verwaltungsausschuss', 'Bürgermeister/in und Verwaltung', 'Fachausschuss', 'Ratsvorsitzende/r'];
 export const ENTSCHEID = ['zulässig', 'unzulässig: Gemeinde ist nicht zuständig', 'unzulässig: Steuern, Gebühren oder Haushalt', 'unzulässig: Gehalt und Rechte von Personen', 'unzulässig: innere Organisation der Verwaltung'];
 
 export const DATA = {
-  TASK_TYPES, INCOME_TYPES, POWER, BALLOT, ENTSCHEID,
+  TASK_TYPES, INCOME_TYPES, POWER, BALLOT, ENTSCHEID, WHO,
 
   tasks: [
     { name: 'Unterhaltung der Feuerwehr', a: 0 },
@@ -27,12 +28,15 @@ export const DATA = {
     { name: 'Unterhaltung der Schule (Gebäude, Hausmeister)', a: 0 },
     { name: 'Bau und Unterhalt der Gemeindestraßen', a: 0 },
     { name: 'Versorgung mit Trinkwasser', a: 0 },
+    { name: 'Bebauungsplan für ein Neubaugebiet aufstellen', a: 0 },
     { name: 'Bau eines Museums', a: 1 },
     { name: 'Gründung eines Jugendfreizeithauses', a: 1 },
     { name: 'Betrieb eines Hallenbads', a: 1 },
     { name: 'Städtepartnerschaft mit einer Stadt in Frankreich', a: 1 },
     { name: 'Zuschuss für den Sportverein', a: 1 },
     { name: 'Stadtbücherei', a: 1 },
+    { name: 'Musikschule', a: 1 },
+    { name: 'Stadttheater', a: 1 },
     { name: 'Organisation von Wahlen', a: 2 },
     { name: 'Ausstellen von Personalausweisen', a: 2 },
     { name: 'Registrierung von Geburten, Heiraten und Sterbefällen', a: 2 },
@@ -97,6 +101,36 @@ export const DATA = {
     { name: 'Benennung eines Platzes nach einer bekannten Person', a: 0, why: 'Straßen- und Platznamen vergibt die Gemeinde selbst: zulässig.' },
   ],
 
+  /* Aufgabenverteilung zwischen den Organen; a = Index in WHO */
+  jobs: [
+    { name: 'Haushalt für das nächste Jahr beschließen', a: 0 },
+    { name: 'Höhe der Grundsteuer festlegen', a: 0 },
+    { name: 'Gebührensatzung für die Müllabfuhr beschließen', a: 0 },
+    { name: 'Bebauungsplan für ein Neubaugebiet beschließen', a: 0 },
+    { name: 'Beschlüsse des Rates vorbereiten', a: 1 },
+    { name: 'Auftrag für die Sanierung der Turnhalle vergeben', a: 1 },
+    { name: 'Beschlüsse des Rates ausführen', a: 2 },
+    { name: 'Personalausweise ausstellen', a: 2 },
+    { name: 'Haushaltsentwurf aufstellen', a: 2 },
+    { name: 'Druckerpapier fürs Rathaus kaufen (laufende Verwaltung)', a: 2 },
+    { name: 'Gemeinde bei einem Besuch aus der Partnerstadt vertreten', a: 2 },
+    { name: 'Neue Schulmensa genau beraten und dem Rat etwas empfehlen', a: 3 },
+    { name: 'Ratssitzung leiten und Wortmeldungen aufrufen', a: 4 },
+  ],
+
+  /* Wahlgrundsätze (Grundgesetz Art. 28, gelten auch für die Kommunalwahl) */
+  principles: [
+    { name: 'allgemein', fn: 'Alle Wahlberechtigten dürfen wählen, egal ob arm oder reich, Mann oder Frau.' },
+    { name: 'unmittelbar', fn: 'Die Wähler wählen die Personen direkt, ohne Wahlmänner dazwischen.' },
+    { name: 'frei', fn: 'Niemand darf zu einer bestimmten Wahl gedrängt oder gezwungen werden.' },
+    { name: 'gleich', fn: 'Jede Stimme zählt gleich viel.' },
+    { name: 'geheim', fn: 'Niemand darf erfahren, wie jemand gewählt hat (Wahlkabine).' },
+  ],
+
+  nations: [['deutsch', true], ['französisch', true], ['polnisch', true], ['italienisch', true], ['türkisch', false], ['amerikanisch', false], ['ukrainisch', false]],
+  ages: [15, 16, 17, 18, 20, 22, 25, 40, 58, 70],
+  names: ['Lena', 'Jonas', 'Aylin', 'Marek', 'Chiara', 'Tom', 'Sofia', 'Paul'],
+
   parties: ['Partei A', 'Partei B', 'Partei C', 'Wählergruppe D'],
   people: ['Meyer', 'Öztürk', 'Schulz', 'Nowak', 'Becker', 'Hansen', 'Wagner', 'Krüger'],
 };
@@ -123,6 +157,13 @@ export const TOPICS = [
           ['<b>Auftrags&shy;angelegenheit</b>', 'muss', 'Staat schreibt vor', 'Wahlen, Personalausweise, Standesamt (Geburten, Heiraten, Sterbefälle), Meldeamt'],
         ] },
         note: 'Merk dir die zwei Fragen: <b>Ob</b> muss die Gemeinde das tun? <b>Wie</b> darf sie es selbst gestalten?' },
+      { h: 'Aufgaben im Alltag erkennen', key: 'Fast alles, was du vor deiner Haustür siehst, ist eine Aufgabe der Gemeinde.',
+        list: [
+          'Morgens: Wasser aus dem Hahn, Toilettenspülung (Trinkwasser, Abwasser: <b>Pflicht</b>).',
+          'Schulweg über die Gemeindestraße, dann ins Schulgebäude (<b>Pflicht</b>).',
+          'Nachmittags: Jugendzentrum, Hallenbad, Bücherei, Musikschule (<b>freiwillig</b>).',
+          'Abends mit den Eltern im Bürgerbüro: Reisepass für den Urlaub abholen (<b>Auftrag</b>).',
+        ] },
       { h: 'Typische Stolperfallen', list: [
         '<b>Schule:</b> Die Gemeinde unterhält das <b>Gebäude</b> (Pflicht). Die <b>Lehrer</b> bezahlt das Land.',
         '<b>Personalausweis:</b> Den bekommst du im Rathaus. Trotzdem ist es keine eigene Aufgabe der Gemeinde, sondern ein <b>Auftrag</b> vom Bund. Der Ausweis sieht überall gleich aus.',
@@ -136,6 +177,16 @@ export const TOPICS = [
     ],
     exercises: [
       { id: 'aufg-sort', title: 'Aufgaben sortieren', scaffold: true, gens: [['taskType', 4]] },
+      { id: 'aufg-alltag', title: 'Aufgaben im Alltag klären', mix: true, items: [
+        ch('Familie Yilmaz zieht nach Göttingen und muss sich im Bürgerbüro anmelden. Welche Aufgabenart ist das?', TASK_TYPES, 2, 'Das Meldewesen regelt der Staat einheitlich: Auftragsangelegenheit.'),
+        ch('Im Gewerbegebiet brennt eine Lagerhalle. Wer löscht, ist Aufgabe der Gemeinde. Welche Art?', TASK_TYPES, 0, 'Brandschutz und Feuerwehr: Pflichtaufgabe.'),
+        ch('Der Rat überlegt, einen Skaterpark zu bauen. Welche Aufgabenart?', TASK_TYPES, 1, 'Niemand zwingt die Gemeinde dazu: freiwillig.'),
+        ch('Im Schulgebäude ist die Heizung kaputt. Welche Aufgabenart ist die Reparatur?', TASK_TYPES, 0, 'Die Gemeinde ist Schulträger und muss die Gebäude unterhalten.'),
+        ch('Ein Baby wird geboren. Die Eltern melden es beim Standesamt. Welche Aufgabenart?', TASK_TYPES, 2, 'Standesamt: Auftragsangelegenheit.'),
+        ch('Ein Neubaugebiet soll entstehen. Die Gemeinde muss festlegen, wo Häuser und Straßen hinkommen. Welche Aufgabenart?', TASK_TYPES, 0, 'Wenn gebaut werden soll, muss die Gemeinde einen Bebauungsplan aufstellen. Wie er aussieht, entscheidet sie selbst.'),
+        ch('Die Stadt will die Partnerschaft mit einer Stadt in Polen pflegen. Welche Aufgabenart?', TASK_TYPES, 1, 'Städtepartnerschaften sind freiwillig.'),
+        ch('Bei der Bundestagswahl richtet die Gemeinde die Wahllokale ein. Welche Aufgabenart?', TASK_TYPES, 2, 'Wahlen organisiert die Gemeinde im Auftrag von Bund und Land.'),
+      ] },
       { id: 'aufg-wissen', title: 'Wissen: Aufgabenarten', mix: true, items: [
         ch('Was bedeutet „Selbstverwaltung“ der Gemeinde?', ['Sie regelt die Angelegenheiten vor Ort in eigener Verantwortung.', 'Sie darf eigene Gesetze gegen das Grundgesetz machen.', 'Jeder Bürger verwaltet sich selbst.'], 0, 'Grundgesetz Art. 28: Angelegenheiten der örtlichen Gemeinschaft in eigener Verantwortung, im Rahmen der Gesetze.'),
         ch('Bei welcher Aufgabenart schreibt der Staat genau vor, <b>wie</b> die Gemeinde sie erledigt?', TASK_TYPES, 2, 'Auftragsangelegenheit: Bund oder Land geben Weisungen.'),
@@ -224,6 +275,21 @@ export const TOPICS = [
         'Ist <b>Mitglied im Rat</b> mit Stimmrecht und <b>Vorsitzende/r des VA</b>.',
         'Der <b>Stadtkämmerer</b> leitet die Finanzen in der Verwaltung. Er stellt den Haushaltsentwurf auf, beschließt ihn aber nicht.',
       ], more: ['In großen Städten heißt das Amt Oberbürgermeister/in. Im Gesetz heißt es „Hauptverwaltungsbeamtin oder Hauptverwaltungsbeamter“.', 'In Niedersachsen beträgt die Amtszeit seit 2025 wieder acht Jahre (vorher fünf). Steht in eurem Buch eine andere Zahl, ist das Buch älter.'] },
+      { h: 'Aufgabenverteilung: Wer macht was?', key: 'Merkbild: Der Rat entscheidet, die Ausschüsse bereiten vor, die Bürgermeisterin oder der Bürgermeister setzt mit der Verwaltung um.',
+        table: { head: ['Wer?', 'typische Aufgaben'], rows: [
+          ['<b>Rat</b>', 'Haushalt beschließen, Steuern und Gebühren festlegen, Satzungen, Bebauungspläne, große Projekte'],
+          ['<b>Verwaltungs&shy;ausschuss</b>', 'Ratsbeschlüsse vorbereiten; entscheiden, wofür weder Rat noch Bürgermeister zuständig sind (z. B. größere Aufträge vergeben)'],
+          ['<b>Bürgermeister/in und Verwaltung</b>', 'Beschlüsse ausführen, laufende Geschäfte, Haushaltsentwurf, Ausweise und andere Auftragsangelegenheiten, Gemeinde nach außen vertreten'],
+          ['<b>Fach&shy;ausschüsse</b>', 'ein Thema genau beraten und dem Rat etwas empfehlen'],
+          ['<b>Ratsvor&shy;sitzende/r</b>', 'Ratssitzungen leiten'],
+        ] } },
+      { h: 'Der Weg eines Beschlusses', steps: [
+        'Die <b>Verwaltung</b> schreibt eine Beschlussvorlage (z. B. „neue Schulmensa bauen“).',
+        'Der <b>Fachausschuss</b> berät und gibt eine Empfehlung.',
+        'Der <b>Verwaltungsausschuss</b> bereitet den Beschluss vor.',
+        'Der <b>Rat</b> stimmt ab und beschließt.',
+        'Die <b>Bürgermeisterin</b> oder der <b>Bürgermeister</b> sorgt mit der Verwaltung für die Umsetzung.',
+      ] },
       { h: 'Wer darf verbindlich entscheiden?', table: { head: ['verbindlich entscheiden', 'nur empfehlen / vorbereiten'], rows: [
         ['Rat', 'Ausschuss für Finanzen und Wirtschaft'],
         ['Verwaltungsausschuss', 'Innerer Ausschuss und andere Fachausschüsse'],
@@ -235,9 +301,13 @@ export const TOPICS = [
       'Der Verwaltungsausschuss bereitet die Beschlüsse des Rates vor und entscheidet über alles, wofür weder Rat noch Bürgermeister zuständig sind.',
       'Die Bürgermeisterin oder der Bürgermeister wird direkt gewählt, leitet die Verwaltung und führt die Beschlüsse aus.',
       'Fachausschüsse und Verwaltung bereiten Entscheidungen nur vor.',
+      'Ein Beschluss geht von der Verwaltung über Fachausschuss und Verwaltungsausschuss zum Rat und wird dann von der Verwaltung umgesetzt.',
     ],
     exercises: [
       { id: 'organe-pfeile', title: 'Pfeile im Schaubild deuten', scaffold: true, gens: [['relation', 3]] },
+      { id: 'organe-wer', title: 'Aufgabenverteilung: Wer macht was?', scaffold: true, gens: [['who', 3]], items: [
+        ord('Bringe den Weg eines Beschlusses in die richtige Reihenfolge.', ['Verwaltung schreibt eine Beschlussvorlage', 'Fachausschuss berät und empfiehlt', 'Verwaltungsausschuss bereitet vor', 'Rat beschließt', 'Bürgermeister/in und Verwaltung setzen um'], 'Vorbereiten, beraten, vorbereiten, beschließen, ausführen.'),
+      ] },
       { id: 'organe-macht', title: 'Entscheiden oder empfehlen?', scaffold: true, gens: [['power', 3]] },
       { id: 'organe-wissen', title: 'Wissen: Organe', mix: true, items: [
         ch('Welches ist das wichtigste Organ der Gemeinde?', ['der Rat', 'der Stadtkämmerer', 'der Schulausschuss'], 0, 'Der Rat wird gewählt und entscheidet alles Wichtige.'),
@@ -265,22 +335,44 @@ export const TOPICS = [
       'Weniger als 3 Stimmen: <b>gültig</b>. Mehr als 3: <b>ungültig</b>.',
     ],
     learn: [
-      { h: 'Wer darf wählen?', list: ['Alle Deutschen und alle Bürger aus anderen <b>EU-Staaten</b>,', 'die am Wahltag mindestens <b>16 Jahre</b> alt sind', 'und in der Gemeinde wohnen.'],
-        note: 'Bei Bundestagswahlen gilt dagegen: ab 18 und nur mit deutscher Staatsangehörigkeit.' },
+      { h: 'Wählen und gewählt werden', key: '<b>Aktives</b> Wahlrecht = wählen dürfen. <b>Passives</b> Wahlrecht = gewählt werden dürfen.',
+        table: { head: ['', 'Alter', 'Wer?'], rows: [
+          ['<b>den Rat wählen</b>', 'ab 16', 'Deutsche und EU-Bürger, die in der Gemeinde wohnen'],
+          ['<b>in den Rat gewählt werden</b>', 'ab 18', 'Deutsche und EU-Bürger, seit mindestens 6 Monaten in der Gemeinde'],
+          ['<b>Bürgermeister/in werden</b>', '23 bis 66 (noch nicht 67)', 'Deutsche und EU-Bürger'],
+        ] },
+        note: 'Menschen aus Ländern außerhalb der EU (z. B. Türkei, USA) dürfen bei der Kommunalwahl nicht wählen, auch wenn sie lange hier wohnen.' },
+      { h: 'Die fünf Wahlgrundsätze', list: ['<b>allgemein:</b> alle Wahlberechtigten dürfen wählen', '<b>unmittelbar:</b> direkt, ohne Zwischenstufe', '<b>frei:</b> ohne Druck und Zwang', '<b>gleich:</b> jede Stimme zählt gleich viel', '<b>geheim:</b> niemand erfährt, wie du gewählt hast'],
+        note: 'Merkhilfe: „<b>a</b>lle <b>u</b>nd <b>f</b>reie <b>g</b>leiche <b>G</b>eheimnisse“ (a-u-f-g-g).' },
       { h: 'Was wird gewählt?', list: ['Der <b>Rat</b>: alle 5 Jahre, mit 3 Stimmen.', 'Die <b>Bürgermeisterin</b> oder der <b>Bürgermeister</b>: Direktwahl mit 1 Stimme. Wer mehr als die Hälfte der Stimmen bekommt, hat gewonnen. Sonst gibt es eine <b>Stichwahl</b> zwischen den zwei Besten.'] },
       { h: 'Drei Stimmen für den Rat', key: 'Jede Stimme kannst du einer ganzen Liste (Partei) oder einer einzelnen Person auf einer Liste geben.',
         list: ['<b>Kumulieren:</b> 2 oder 3 Stimmen für dieselbe Person oder Liste.', '<b>Panaschieren:</b> Stimmen auf Listen oder Personen verschiedener Parteien verteilen.', 'Beides zusammen geht auch: 2 Stimmen für Frau Meyer (Partei A), 1 Stimme für Partei B.'],
         warn: 'Du <b>musst nicht</b> alle drei Stimmen vergeben. Ein Stimmzettel mit nur einer Stimme ist gültig. Ungültig wird er erst bei mehr als drei Kreuzen.' },
+      { h: 'Wie werden die Sitze verteilt?', list: [
+        'Der Rat wird nach <b>Verhältniswahl</b> gewählt: Jede Partei bekommt so viele Sitze, wie es ihrem Anteil an allen Stimmen entspricht.',
+        'Es gibt <b>keine 5-%-Hürde</b>. Auch kleine Parteien und Wählergruppen kommen in den Rat.',
+        'Innerhalb einer Partei bekommen die Bewerber mit den meisten persönlichen Stimmen die Sitze (deshalb lohnt sich das Kumulieren).',
+      ], more: ['Wie viele Sitze der Rat hat, hängt von der Größe der Gemeinde ab.', 'Gerechnet wird mit dem Verfahren nach Hare/Niemeyer.'] },
+      { h: 'Kommunalwahl und Bundestagswahl', table: { head: ['', 'Kommunalwahl', 'Bundestagswahl'], rows: [
+        ['Alter', 'ab 16', 'ab 18'],
+        ['wer?', 'Deutsche und EU-Bürger', 'nur Deutsche'],
+        ['Stimmen', '3 (Rat) + 1 (Bürgermeister/in)', '2'],
+        ['5-%-Hürde', 'nein', 'ja'],
+        ['Wahlperiode', '5 Jahre (Rat)', '4 Jahre'],
+      ] } },
       { h: 'Beispiel', ex: 'Stimmzettel mit 3 Kreuzen bei Herrn Schulz (Partei C): gültig, kumuliert.<br>Je 1 Kreuz bei Partei A, Partei B und Wählergruppe D: gültig, panaschiert.<br>4 Kreuze: ungültig.' },
     ],
     merk: [
       'Bei der Kommunalwahl in Niedersachsen hat jeder Wähler für den Rat drei Stimmen.',
       'Kumulieren heißt, mehrere Stimmen auf eine Person oder Liste zu häufeln. Panaschieren heißt, Stimmen auf verschiedene Wahlvorschläge zu verteilen.',
       'Ein Stimmzettel mit weniger als drei Stimmen ist gültig, mit mehr als drei Stimmen ungültig.',
-      'Wählen darf man ab 16, auch als EU-Bürger.',
+      'Wählen darf man ab 16, auch als EU-Bürger. In den Rat gewählt werden kann man ab 18.',
+      'Die Wahl ist allgemein, unmittelbar, frei, gleich und geheim.',
     ],
     exercises: [
       { id: 'wahl-zettel', title: 'Stimmzettel prüfen', gens: [['ballot', 6]] },
+      { id: 'wahl-recht', title: 'Wer darf wählen, wer gewählt werden?', gens: [['voter', 8]] },
+      { id: 'wahl-grund', title: 'Wahlgrundsätze', scaffold: true, gens: [['principle', 3]] },
       { id: 'wahl-wissen', title: 'Wissen: Kommunalwahl', mix: true, items: [
         ch('Auf einem Stimmzettel zur Wahl des Rates hat ein Wähler nur eine Stimme abgegeben. Ist der Stimmzettel gültig?', ['Ja, man darf bis zu drei Stimmen vergeben, muss es aber nicht.', 'Nein, man muss genau drei Stimmen vergeben.', 'Nein, man muss mindestens zwei Stimmen vergeben.'], 0, 'Weniger als drei Stimmen sind erlaubt. Die nicht vergebenen Stimmen verfallen einfach.'),
         ch('Was bedeutet „kumulieren“?', ['mehrere Stimmen auf dieselbe Person oder Liste häufeln', 'Stimmen auf verschiedene Parteien verteilen', 'den Stimmzettel ungültig machen'], 0, 'Kumulieren = häufeln.'),
@@ -289,6 +381,9 @@ export const TOPICS = [
         ch('Wer darf außer Deutschen noch den Rat wählen?', ['Bürger anderer EU-Staaten, die in der Gemeinde wohnen', 'niemand', 'alle Touristen'], 0, 'EU-Bürger dürfen bei Kommunalwahlen mitwählen.'),
         ch('Wie viele Stimmen hat man bei der Direktwahl der Bürgermeisterin oder des Bürgermeisters?', ['eine', 'drei', 'zwei'], 0, 'Drei Stimmen gibt es nur für den Rat.'),
         ch('Alle wie viele Jahre wird der Rat gewählt?', ['alle 5 Jahre', 'alle 4 Jahre', 'jedes Jahr'], 0, 'Die Wahlperiode des Rates dauert fünf Jahre.'),
+        ch('Wie viele Prozent braucht eine Partei mindestens, um in den Rat zu kommen?', ['Es gibt keine feste Hürde.', '5 %', '10 %'], 0, 'Bei der Kommunalwahl in Niedersachsen gibt es keine 5-%-Hürde.'),
+        ch('Für wie viele Jahre wird die Bürgermeisterin oder der Bürgermeister in Niedersachsen gewählt?', ['8 Jahre', '5 Jahre', '4 Jahre'], 0, 'Seit 2025 wieder acht Jahre. Der Rat wird alle fünf Jahre gewählt.'),
+        ch('Was bedeutet „passives Wahlrecht“?', ['gewählt werden dürfen', 'wählen dürfen', 'nicht wählen gehen'], 0, 'Aktiv = wählen, passiv = gewählt werden.'),
         rf('Wer bei der Bürgermeisterwahl nicht mehr als die Hälfte der Stimmen erreicht, ist trotzdem gewählt, wenn er vorne liegt.', false, 'Dann gibt es eine Stichwahl zwischen den beiden Besten.'),
       ] },
     ],
@@ -353,21 +448,21 @@ export const TOPICS = [
     tldr: ['Alle Themen gemischt, jedes Mal etwas anders.', 'Begründungen (Aufgabe 3, 6, 7) auch einmal auf Papier aufschreiben.'],
     learn: [
       { h: 'Checkliste', list: [
-        'Aufgabe 1: Pflicht, freiwillig, Auftrag sicher zuordnen?',
+        'Aufgabe 1: Pflicht, freiwillig, Auftrag sicher zuordnen, auch bei Alltagsbeispielen?',
         'Aufgabe 2: Grundsteuer und Gewerbesteuer erklären?',
         'Aufgabe 3: Gebühren erhöhen? Mit Kostendeckungsprinzip begründen?',
         'Aufgabe 4: zweckgebundene Zuweisungen?',
         'Aufgabe 5: verbindlich entscheiden oder nur empfehlen?',
-        'Aufgabe 6: Stimmzettel mit einer Stimme gültig, mit Begründung?',
+        'Aufgabe 6: Stimmzettel mit einer Stimme gültig, mit Begründung? Wer darf wählen, wer gewählt werden?',
         'Aufgabe 7: Bürgerentscheid zulässig? Prüfschema!',
-        'Aufgabe 8: Pfeile 1 bis 8 im Schaubild?',
+        'Aufgabe 8: Pfeile 1 bis 8 im Schaubild? Wer macht was in der Gemeinde?',
       ], key: 'Etwas falsch? Erklärung lesen, dann die passende Übung im Thema wiederholen.' },
     ],
     merk: ['Begründen heißt: Antwort + weil + Regel. Beispiel: „Nein, weil Gebühren nur die Kosten decken dürfen.“'],
     exercises: [
-      { id: 'ka-a', title: 'Kompetenztest (14 Aufgaben)', mix: true,
-        gens: [['taskType', 1], ['income', 1], ['power', 1], ['ballot', 1], ['entscheid', 2], ['relation', 1]],
-        pick: [['aufg-wissen', 1], ['geld-wissen', 3], ['organe-wissen', 1], ['wahl-wissen', 1], ['buerger-wissen', 1]] },
+      { id: 'ka-a', title: 'Kompetenztest (17 Aufgaben)', mix: true,
+        gens: [['taskType', 1], ['income', 1], ['power', 1], ['who', 1], ['ballot', 1], ['voter', 1], ['entscheid', 2], ['relation', 1]],
+        pick: [['aufg-alltag', 1], ['aufg-wissen', 1], ['geld-wissen', 3], ['organe-wissen', 1], ['wahl-wissen', 1], ['buerger-wissen', 1]] },
       { id: 'ka-b', title: 'Kurztest Schaubild (3 Aufgaben)', gens: [['relation', 3]], scaffold: true },
       { id: 'ka-c', title: 'Kurztest Bürgerentscheid und Wahl (8 Aufgaben)', mix: true, gens: [['entscheid', 4], ['ballot', 4]] },
     ],
