@@ -1,0 +1,17 @@
+{
+  "name": "Rathaus: Politik 8",
+  "short_name": "Rathaus",
+  "description": "Politik 8. Klasse: Aufgaben, Geld, Organe, Wahl und Bürgerentscheid in der Gemeinde.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf1f7",
+  "theme_color": "#1d3f73",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
