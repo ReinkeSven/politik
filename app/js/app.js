@@ -4,7 +4,7 @@ import { KEY, migrate, freshState, recordExercise, topicProgress } from './model
 import { mountExercise, esc } from './exercises.js';
 import { figSvg } from './figures.js';
 
-export const APP_VERSION = '1.1.0';   // muss VERSION in sw.js entsprechen (Test prüft das)
+export const APP_VERSION = '1.1.1';   // muss VERSION in sw.js entsprechen (Test prüft das)
 const $ = s => document.querySelector(s);
 
 let S = load();

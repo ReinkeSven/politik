@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkSelects, checkOrder, seeded, GEN, buildItems, shuffleOpts, recordExercise, migrate, freshState, topicProgress } from '../app/js/model.js';
-import { TOPICS, DATA, exerciseById } from '../app/js/content.js';
+import { TOPICS, DATA, exerciseById, TASK_TYPES } from '../app/js/content.js';
 import { figSvg, ARROW_NUMS, ORGAN_BOXES } from '../app/js/figures.js';
 
 test('Prüfen: Auswahlfelder, Reihenfolge', () => {
@@ -120,4 +120,19 @@ test('Lernstand', () => {
   assert.equal(S.ex['aufg-sort'].best, 0.8);
   assert.equal(S.ex['aufg-sort'].runs, 2);
   assert.equal(topicProgress(S, TOPICS[0]).done, 1);
+});
+
+test('Multiple Choice: Länge der Antwort verrät die Lösung nicht', () => {
+  const shared = [TASK_TYPES.join('|')];
+  let n = 0, longest = 0, shortest = 0;
+  for (const t of TOPICS) for (const e of t.exercises) for (const it of e.items || []) {
+    if (it.kind !== 'choice' || it.fixed || shared.includes(it.opts.join('|'))) continue;
+    n++;
+    const L = it.opts.map(o => o.length), c = L[it.a], others = L.filter((_, i) => i !== it.a);
+    assert.ok(c <= 1.2 * Math.max(...others) && c >= 0.8 * Math.min(...others), `${e.id}: ${it.q}`);
+    if (c > Math.max(...others)) longest++;
+    if (c < Math.min(...others)) shortest++;
+  }
+  assert.ok(longest / n <= 0.4, `richtige Antwort zu oft die längste (${longest}/${n})`);
+  assert.ok(shortest / n <= 0.4, `richtige Antwort zu oft die kürzeste (${shortest}/${n})`);
 });
