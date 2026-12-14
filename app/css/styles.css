@@ -121,6 +121,8 @@ h2.sub { margin-top: 8px; }
 .oarr.dim { stroke: #c3cad3; }
 .ohead { fill: #4b5563; }
 .ohead.dim { fill: #c3cad3; }
+.ojob { font-size: 9px; font-style: italic; fill: #4b5563; }
+.olbl { font-size: 9.5px; font-weight: 600; fill: #1d3f73; }
 .numc.dim { stroke: #c3cad3; }
 .numt.dim { fill: #b0b8c2; }
 .pie0 { fill: #c9d5e6; } .pie1 { fill: #6b7f9c; } .pie2 { fill: #dfe6ef; } .pie3 { fill: #9fb0c8; } .pie4 { fill: #b5c3d7; }

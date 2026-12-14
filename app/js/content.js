@@ -131,6 +131,25 @@ export const DATA = {
   ages: [15, 16, 17, 18, 20, 22, 25, 40, 58, 70],
   names: ['Lena', 'Jonas', 'Aylin', 'Marek', 'Chiara', 'Tom', 'Sofia', 'Paul'],
 
+  /* Schaubild aus der Mappe (Fokus) */
+  mappe: {
+    rels: {
+      1: 'wählen', 2: 'wählen', 3: 'leitet und ist stimmberechtigtes Mitglied', 4: 'kontrolliert',
+      5: 'leitet', 6: 'kontrolliert', 7: 'schlägt Maßnahmen vor', 8: 'bildet',
+    },
+    pairs: {
+      1: 'Bürger → Gemeinderat', 2: 'Bürger → Bürgermeister', 3: 'Bürgermeister → Gemeinderat', 4: 'Gemeinderat → Bürgermeister',
+      5: 'Bürgermeister → Verwaltung', 6: 'Gemeinderat → Verwaltung', 7: 'Verwaltung → Gemeinderat', 8: 'Gemeinderat → Ausschüsse',
+    },
+    jobs: [
+      { name: 'Gemeinderat', a: 'fasst Beschlüsse' },
+      { name: 'Ausschüsse', a: 'bereiten Beschlüsse vor' },
+      { name: 'Verwaltung', a: 'führt Beschlüsse aus' },
+      { name: 'Bürgermeister', a: 'vertritt die Gemeinde nach außen' },
+      { name: 'Bürgerinnen und Bürger', a: 'wählen Gemeinderat und Bürgermeister' },
+    ],
+  },
+
   parties: ['Partei A', 'Partei B', 'Partei C', 'Wählergruppe D'],
   people: ['Meyer', 'Öztürk', 'Schulz', 'Nowak', 'Becker', 'Hansen', 'Wagner', 'Krüger'],
 };
@@ -138,70 +157,52 @@ export const DATA = {
 /* ---------- Themen ---------- */
 
 export const TOPICS = [
-  /* ---------- Fokus: explizit für den Test genannt ---------- */
+  /* ---------- Fokus: explizit für den Test genannt (Schaubild wie in der Mappe) ---------- */
   {
     id: 'f-aufbau',
     focus: true,
     title: 'Aufbau einer Gemeinde',
-    short: 'Rat, Verwaltungsausschuss, Bürgermeister/in, Verwaltung',
+    short: 'Gemeinderat, Bürgermeister, Verwaltung, Ausschüsse',
     tldr: [
-      '<b>Rat:</b> von den Bürgern gewählt, beschließt alles Wichtige.',
-      '<b>Verwaltungsausschuss:</b> Bürgermeister/in (Vorsitz) und Beigeordnete aus dem Rat. Bereitet vor und entscheidet den Rest.',
-      '<b>Bürgermeister/in:</b> direkt gewählt, leitet die Verwaltung, setzt Beschlüsse um.',
-      '<b>Fachausschüsse</b> und <b>Verwaltung</b> bereiten nur vor.',
+      'Die Bürger <b>wählen</b> den Gemeinderat und den Bürgermeister.',
+      'Der <b>Gemeinderat fasst Beschlüsse</b>, die <b>Ausschüsse bereiten</b> sie vor, die <b>Verwaltung führt</b> sie aus.',
+      'Der <b>Bürgermeister leitet</b> die Verwaltung und vertritt die Gemeinde nach außen.',
     ],
     learn: [
-      { h: 'Das Schaubild', fig: 'organe', note: 'A–E = Fraktionen im Rat.' },
-      { h: 'Die Pfeile 1 bis 8', table: { head: ['Nr.', 'Bedeutung'], rows: [1, 2, 3, 4, 5, 6, 7, 8].map(n => [`<b>${n}</b>`, DATA.relations[n].lang]) } },
-      { h: 'Wer ist wer?', table: { head: ['Organ', 'Wie ins Amt?', 'Was tut es?'], rows: [
-        ['<b>Rat</b>', 'von den Bürgern gewählt, 5 Jahre', 'beschließt Haushalt, Steuern, Gebühren, Satzungen, Bebauungspläne'],
-        ['<b>Verwaltungs&shy;ausschuss</b>', 'Bürgermeister/in + vom Rat bestimmte Ratsmitglieder', 'bereitet Ratsbeschlüsse vor, entscheidet, wofür weder Rat noch Bürgermeister zuständig sind'],
-        ['<b>Bürger&shy;meister/in</b>', 'direkt gewählt, 8 Jahre', 'leitet die Verwaltung, führt Beschlüsse aus, laufende Geschäfte, vertritt die Gemeinde'],
-        ['<b>Fach&shy;ausschüsse</b>', 'vom Rat gebildet', 'beraten und empfehlen'],
-        ['<b>Ratsvor&shy;sitzende/r</b>', 'vom Rat gewählt', 'leitet die Ratssitzungen'],
-      ] } },
-      { h: 'Der Weg eines Beschlusses', steps: ['Verwaltung schreibt eine Vorlage', 'Fachausschuss berät und empfiehlt', 'Verwaltungsausschuss bereitet vor', '<b>Rat beschließt</b>', 'Bürgermeister/in und Verwaltung setzen um'] },
+      { h: 'Schaubild wie in der Mappe', fig: 'mappe', note: 'Lies jeden Pfeil als Satz, z. B. „Der Gemeinderat kontrolliert die Verwaltung.“' },
     ],
-    merk: [
-      'Der Rat entscheidet, die Ausschüsse bereiten vor, die Bürgermeisterin oder der Bürgermeister setzt mit der Verwaltung um.',
-      'Verbindlich entscheiden dürfen nur Rat, Verwaltungsausschuss und Bürgermeister/in.',
-    ],
+    merk: ['Der Gemeinderat beschließt und kontrolliert, die Ausschüsse bereiten vor, der Bürgermeister leitet die Verwaltung, die Verwaltung führt aus.'],
     exercises: [
-      { id: 'f-aufbau-a', title: 'Fokus-Übung Aufbau (12 Aufgaben)', scaffold: true,
-        gens: [['relation', 3], ['who', 3], ['power', 2]], pick: [['organe-wer', 1], ['organe-wissen', 3]] },
+      { id: 'f-aufbau-a', title: 'Fokus-Übung Aufbau (8 Aufgaben)', scaffold: true, gens: [['mappeRel', 2], ['mappeJob', 1]], items: [
+        ch('Wer kontrolliert die Verwaltung?', ['der Gemeinderat', 'die Ausschüsse', 'die Bürger direkt'], 0, 'Pfeil Gemeinderat → Verwaltung: kontrolliert.'),
+        ch('Wer leitet die Verwaltung?', ['der Bürgermeister', 'der Gemeinderat', 'die Ausschüsse'], 0, 'Pfeil Bürgermeister → Verwaltung: leitet.'),
+        ch('Wer bildet die Ausschüsse?', ['der Gemeinderat', 'der Bürgermeister', 'die Verwaltung'], 0, 'Pfeil Gemeinderat → Ausschüsse: bildet.'),
+        ch('Was macht die Verwaltung für den Gemeinderat?', ['Sie schlägt Maßnahmen vor.', 'Sie wählt den Gemeinderat.', 'Sie bildet die Ausschüsse.'], 0, 'Pfeil Verwaltung → Gemeinderat: schlägt Maßnahmen vor.'),
+        ch('Welche Rolle hat der Bürgermeister im Gemeinderat?', ['Er leitet ihn und ist stimmberechtigtes Mitglied.', 'Er darf zuhören, aber nicht mit abstimmen.', 'Er gehört nicht dazu und kommt nur selten.'], 0, 'Pfeil Bürgermeister → Gemeinderat.'),
+        ch('Wen wählen die Bürgerinnen und Bürger?', ['Gemeinderat und Bürgermeister', 'nur den Bürgermeister', 'Verwaltung und Ausschüsse'], 0, 'Zwei Pfeile „wählen“ gehen von den Bürgern aus.'),
+      ], pickItems: 5 },
     ],
   },
   {
     id: 'f-wahl',
     focus: true,
     title: 'Wahlen in der Gemeinde',
-    short: 'Wer, wen, wie: drei Stimmen, kumulieren, panaschieren',
+    short: 'Drei Stimmen, kumulieren, panaschieren',
     tldr: [
-      'Gewählt werden der <b>Rat</b> (alle 5 Jahre, <b>3 Stimmen</b>) und direkt die <b>Bürgermeisterin</b> oder der <b>Bürgermeister</b> (1 Stimme, 8 Jahre).',
-      'Wählen ab <b>16</b>, Deutsche und EU-Bürger. In den Rat gewählt werden ab <b>18</b>.',
-      '<b>Kumulieren</b> = häufeln, <b>panaschieren</b> = auf Parteien verteilen. Weniger als 3 Stimmen: gültig.',
+      'Gewählt werden der <b>Gemeinderat</b> (3 Stimmen, alle 5 Jahre) und der <b>Bürgermeister</b> (1 Stimme).',
+      'Wählen darf man ab <b>16</b>, als Deutscher oder EU-Bürger.',
+      '<b>Kumulieren</b> = häufeln, <b>panaschieren</b> = auf Parteien verteilen. Weniger als 3 Stimmen: gültig, mehr als 3: ungültig.',
     ],
     learn: [
-      { h: 'Was wird gewählt?', table: { head: ['', 'Rat', 'Bürgermeister/in'], rows: [
+      { h: 'Auf einen Blick', table: { head: ['', 'Gemeinderat', 'Bürgermeister'], rows: [
         ['Stimmen', '3', '1'],
-        ['Dauer', '5 Jahre', '8 Jahre'],
-        ['Wahlart', 'Verhältniswahl, keine 5-%-Hürde', 'mehr als die Hälfte nötig, sonst Stichwahl'],
+        ['alle', '5 Jahre', '8 Jahre'],
+        ['wählen ab', '16', '16'],
       ] } },
-      { h: 'Wer darf?', table: { head: ['', 'Alter', 'Wer?'], rows: [
-        ['<b>wählen</b>', 'ab 16', 'Deutsche und EU-Bürger, die in der Gemeinde wohnen'],
-        ['<b>in den Rat</b>', 'ab 18', 'Deutsche und EU-Bürger, seit 6 Monaten in der Gemeinde'],
-        ['<b>Bürgermeister/in</b>', '23 bis 66', 'Deutsche und EU-Bürger'],
-      ] } },
-      { h: 'Drei Stimmen richtig vergeben', list: ['<b>Kumulieren:</b> 2 oder 3 Stimmen für dieselbe Person oder Liste.', '<b>Panaschieren:</b> Stimmen auf verschiedene Parteien verteilen.', 'Beides zusammen geht.', '1 oder 2 Stimmen: <b>gültig</b>. 4 oder mehr: <b>ungültig</b>.'] },
-      { h: 'Wahlgrundsätze', key: 'allgemein, unmittelbar, frei, gleich, geheim (a-u-f-g-g)' },
     ],
-    merk: [
-      'Ratswahl: drei Stimmen, kumulieren und panaschieren erlaubt, weniger als drei Stimmen sind gültig.',
-      'Wählen ab 16 (Deutsche und EU-Bürger), in den Rat gewählt werden ab 18.',
-    ],
+    merk: ['Drei Stimmen für den Gemeinderat: kumulieren und panaschieren erlaubt, weniger als drei Stimmen sind gültig.'],
     exercises: [
-      { id: 'f-wahl-a', title: 'Fokus-Übung Wahlen (12 Aufgaben)', mix: true,
-        gens: [['ballot', 3], ['voter', 3], ['principle', 1]], pick: [['wahl-wissen', 5]] },
+      { id: 'f-wahl-a', title: 'Fokus-Übung Wahlen (8 Aufgaben)', mix: true, gens: [['ballot', 3], ['voter', 3]], pick: [['wahl-wissen', 2]] },
     ],
   },
   {
@@ -210,27 +211,20 @@ export const TOPICS = [
     title: 'Aufgaben einer Gemeinde',
     short: 'Pflicht, freiwillig, Auftrag',
     tldr: [
-      '<b>Pflicht:</b> muss, Gemeinde entscheidet wie (Feuerwehr, Abwasser, Schulgebäude).',
-      '<b>Freiwillig:</b> kann (Museum, Hallenbad, Jugendzentrum).',
-      '<b>Auftrag:</b> muss, Bund oder Land schreiben vor wie (Wahlen, Ausweise, Standesamt).',
+      '<b>Pflicht:</b> muss, Gemeinde entscheidet wie.',
+      '<b>Freiwillig:</b> kann, wenn Geld da ist.',
+      '<b>Auftrag:</b> muss, Bund oder Land schreiben vor wie.',
     ],
     learn: [
-      { h: 'Zwei Fragen genügen', table: { head: ['', 'Ob?', 'Wie?'], rows: [
-        ['<b>Pflichtaufgabe</b>', 'muss', 'Gemeinde entscheidet'],
-        ['<b>freiwillige Aufgabe</b>', 'kann', 'Gemeinde entscheidet'],
-        ['<b>Auftrags&shy;angelegenheit</b>', 'muss', 'Staat schreibt vor'],
+      { h: 'Beispiele', table: { head: ['Pflicht', 'freiwillig', 'Auftrag'], rows: [
+        ['Feuerwehr', 'Museum', 'Wahlen'],
+        ['Abwasser', 'Jugendzentrum', 'Ausweise'],
+        ['Schulgebäude', 'Hallenbad', 'Standesamt'],
       ] } },
-      { h: 'Beispiele zum Auswendiglernen', table: { head: ['Pflicht', 'freiwillig', 'Auftrag'], rows: [
-        ['Feuerwehr', 'Museum', 'Wahlen organisieren'],
-        ['Abwasser', 'Jugendfreizeithaus', 'Personalausweise'],
-        ['Schulgebäude', 'Hallenbad', 'Standesamt (Geburt, Heirat, Tod)'],
-        ['Gemeindestraßen', 'Bücherei', 'Meldeamt (Umzug)'],
-      ] }, warn: 'Den Ausweis gibt es im Rathaus, trotzdem ist er ein <b>Auftrag</b> vom Bund, keine eigene Aufgabe.' },
     ],
-    merk: ['Pflichtaufgaben muss die Gemeinde erfüllen, freiwillige kann sie übernehmen, Auftragsangelegenheiten erledigt sie für Bund oder Land nach deren Weisung.'],
+    merk: ['Pflichtaufgaben muss die Gemeinde erfüllen, freiwillige kann sie übernehmen, Auftragsangelegenheiten erledigt sie für Bund oder Land.'],
     exercises: [
-      { id: 'f-aufg-a', title: 'Fokus-Übung Aufgaben (10 Aufgaben)', scaffold: true,
-        gens: [['taskType', 3]], pick: [['aufg-alltag', 4], ['aufg-wissen', 3]] },
+      { id: 'f-aufg-a', title: 'Fokus-Übung Aufgaben (8 Aufgaben)', scaffold: true, gens: [['taskType', 2]], pick: [['aufg-alltag', 4], ['aufg-wissen', 2]] },
     ],
   },
   {
@@ -239,12 +233,12 @@ export const TOPICS = [
     title: 'Fokus-Test',
     short: 'Aufbau, Wahlen und Aufgaben gemischt',
     tldr: ['Nur die drei Fokusthemen, jedes Mal neu gemischt.', 'Ziel: zweimal hintereinander mindestens 80 %.'],
-    learn: [{ h: 'So übst du', steps: ['Fokus-Test machen.', 'Bei Fehlern die Erklärung lesen.', 'Das passende Fokusthema nochmal üben.', 'Test wiederholen, bis er sitzt.'] }],
+    learn: [{ h: 'So übst du', steps: ['Test machen.', 'Bei Fehlern die Erklärung lesen.', 'Fokusthema nochmal üben.'] }],
     merk: ['Aufbau, Wahlen, Aufgaben: diese drei Themen müssen sitzen.'],
     exercises: [
-      { id: 'f-test-a', title: 'Fokus-Test (15 Aufgaben)', mix: true,
-        gens: [['relation', 1], ['who', 1], ['power', 1], ['ballot', 2], ['voter', 2], ['taskType', 2]],
-        pick: [['organe-wissen', 2], ['wahl-wissen', 2], ['aufg-alltag', 2]] },
+      { id: 'f-test-a', title: 'Fokus-Test (12 Aufgaben)', mix: true,
+        gens: [['mappeRel', 1], ['mappeJob', 1], ['ballot', 2], ['voter', 2], ['taskType', 2]],
+        pick: [['f-aufbau-a', 2], ['aufg-alltag', 2]] },
     ],
   },
 

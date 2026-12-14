@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkSelects, checkOrder, seeded, GEN, buildItems, shuffleOpts, recordExercise, migrate, freshState, topicProgress } from '../app/js/model.js';
 import { TOPICS, DATA, exerciseById, TASK_TYPES } from '../app/js/content.js';
-import { figSvg, ARROW_NUMS, ORGAN_BOXES } from '../app/js/figures.js';
+import { figSvg, ARROW_NUMS, ORGAN_BOXES, MAPPE_BOXES, MAPPE_NUMS } from '../app/js/figures.js';
 
 test('Prüfen: Auswahlfelder, Reihenfolge', () => {
   assert.deepEqual(checkSelects({ rows: [{ a: 'x' }, { a: 'y' }] }, ['x', 'z']), [true, false]);
@@ -17,6 +17,33 @@ test('Schaubild: alle Organe und Pfeile 1–8 vorhanden, Bedeutungen vollständi
   assert.deepEqual(Object.keys(DATA.relations).map(Number), ARROW_NUMS.slice().sort((x, y) => x - y));
   assert.equal(new Set(Object.values(DATA.relations).map(r => r.kurz)).size, 8);
   assert.ok(figSvg('organe', [2]).includes('dim'));
+});
+
+test('Schaubild aus der Mappe: Kästen, Pfeile, Daten passen zusammen', () => {
+  const svg = figSvg('mappe');
+  for (const b of MAPPE_BOXES) assert.ok(svg.includes(`>${b}<`), b);
+  assert.deepEqual(MAPPE_NUMS, Object.keys(DATA.mappe.rels).map(Number));
+  assert.ok(!svg.includes('Verwaltungsausschuss'));
+  const ex = figSvg('mappe', [3]);
+  assert.ok(!ex.includes('stimmberechtigtes') && !ex.includes('fasst Beschlüsse'), 'Übungsbild verrät keine Lösung');
+  const rand = seeded(8);
+  for (let k = 0; k < 60; k++) {
+    const r = GEN.mappeRel(rand, k % 3, DATA);
+    assert.equal(r.rows.length, [4, 6, 8][k % 3]);
+    for (const row of r.rows) assert.ok(r.opts.includes(row.a));
+    const j = GEN.mappeJob(rand, k % 3, DATA);
+    for (const row of j.rows) assert.ok(j.opts.includes(row.a));
+  }
+});
+
+test('Fokus ohne Verwaltungsausschuss', () => {
+  const rand = seeded(6);
+  for (const t of TOPICS.filter(x => x.focus)) for (const ex of t.exercises) for (let k = 0; k < 30; k++) {
+    for (const it of buildItems(ex, rand, exerciseById, DATA)) {
+      const txt = JSON.stringify(it);
+      assert.ok(!/Verwaltungsausschuss|Ratsvorsitz|Beigeordnete/.test(txt), `${ex.id}: ${it.q}`);
+    }
+  }
 });
 
 test('Generatoren: Stufen und Lösungen wählbar', () => {

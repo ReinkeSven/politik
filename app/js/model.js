@@ -158,6 +158,22 @@ export const GEN = {
     const xs = shuffle(data.principles, rand).slice(0, [3, 4, 5][lvl]);
     return { kind: 'selects', q: 'Ordne jedem Wahlgrundsatz seine Bedeutung zu.', rows: xs.map(x => ({ label: x.name, a: x.fn })), opts: xs.map(x => x.fn) };
   },
+  /** Schaubild aus der Mappe: Pfeile beschriften. Stufe 0: 4 Pfeile, 1: 6, 2: alle 8 */
+  mappeRel(rand, lvl, data) {
+    const rels = data.mappe.rels;
+    const nums = shuffle(Object.keys(rels).map(Number), rand).slice(0, [4, 6, 8][lvl]).sort((x, y) => x - y);
+    return { kind: 'selects', q: 'Was bedeuten die nummerierten Pfeile? (Aufbau einer Gemeinde)', fig: { svg: 'mappe', nums },
+      hint: lvl === 0 ? 'Lies jeden Pfeil als Satz: „Der Gemeinderat … die Verwaltung.“' : '',
+      rows: nums.map(n => ({ label: String(n), num: true, a: rels[n] })),
+      opts: shuffle([...new Set(Object.values(rels))], rand),
+      why: nums.map(n => `<b>${n}:</b> ${data.mappe.pairs[n].replace('→', `<b>${rels[n]}</b> →`)}`).join('<br>') };
+  },
+
+  /** Schaubild aus der Mappe: wer hat welche Aufgabe? */
+  mappeJob(rand, lvl, data) {
+    const xs = shuffle(data.mappe.jobs, rand).slice(0, [3, 4, 5][lvl]);
+    return { kind: 'selects', q: 'Welche Aufgabe hat wer?', rows: xs.map(x => ({ label: x.name, a: x.a })), opts: xs.map(x => x.a) };
+  },
 };
 
 /**
@@ -166,7 +182,7 @@ export const GEN = {
  * scaffold: Die k-te Aufgabe eines Generators bekommt Stufe k (0 = viel Hilfe, 2 = wie in der KA).
  */
 export function buildItems(ex, rand, lookup = () => null, data = {}) {
-  let list = [...(ex.items || [])];
+  let list = ex.pickItems ? shuffle(ex.items || [], rand).slice(0, ex.pickItems) : [...(ex.items || [])];
   for (const [id, n] of ex.pick || []) {
     const src = lookup(id);
     if (src) list.push(...shuffle(src.items || [], rand).slice(0, n));
